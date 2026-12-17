@@ -7,11 +7,15 @@ Contagem regressiva das férias do Carlão, com um botão que manda mensagem no 
 
 ## Rodar localmente
 
-Abra o `index.html` no navegador. Para simular outro momento:
+A página usa ES modules, então precisa de um servidor (não abre via `file://`):
 
 ```
-index.html?agora=2026-12-25T10:00
+python3 -m http.server 8765
 ```
+
+Abra `http://localhost:8765`. Para simular outro momento: `http://localhost:8765/?agora=2026-12-25T10:00` (sem fuso = horário de Brasília).
+
+Testes da lógica: `npm test` (Node 22+, sem dependências).
 
 ## Publicação
 

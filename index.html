@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Férias do Carlão</title>
+  <meta name="description" content="Contagem regressiva das férias do Carlão.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tinta: #fff5e1;
+      --noite: #1b1230;
+      --roxo: #2b1b4d;
+      --sol: #ffd36b;
+      --laranja: #f79b57;
+      --rosa: #b8436b;
+      --verde: #25d366;
+      --verde-escuro: #128c4b;
+      --px: 4px;
+    }
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: 'Press Start 2P', ui-monospace, monospace;
+      color: var(--tinta);
+      background: var(--roxo);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 12px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: none;
+    }
+    .cena {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      image-rendering: pixelated;
+    }
+    .brilho { animation: piscar 1.6s steps(2) infinite; }
+    .brilho.b2 { animation-delay: .8s; }
+    @keyframes piscar { 50% { opacity: .2; } }
+
+    .cartao {
+      width: min(560px, 100%);
+      background: var(--noite);
+      border: var(--px) solid var(--tinta);
+      box-shadow: 8px 8px 0 #000, inset 0 0 0 var(--px) var(--roxo);
+      padding: 28px 20px 24px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(16px, 5vw, 26px);
+      line-height: 1.4;
+      color: var(--sol);
+      text-shadow: 3px 3px 0 var(--rosa);
+    }
+    .datas {
+      margin: 0 0 22px;
+      font-size: 8px;
+      line-height: 1.8;
+      opacity: .75;
+    }
+    #estado-titulo {
+      margin: 0 0 16px;
+      font-size: clamp(10px, 3vw, 13px);
+      line-height: 1.6;
+    }
+    body[data-estado="depois"] #estado-titulo { color: var(--sol); }
+
+    #contador {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 0 0 24px;
+    }
+    #contador[hidden] { display: none; }
+    .bloco {
+      background: var(--roxo);
+      border: var(--px) solid var(--tinta);
+      box-shadow: var(--px) var(--px) 0 #000;
+      padding: 12px 2px 10px;
+    }
+    .bloco b {
+      display: block;
+      font-size: clamp(18px, 6.5vw, 34px);
+      font-weight: normal;
+      color: var(--sol);
+      font-variant-numeric: tabular-nums;
+    }
+    .bloco span {
+      display: block;
+      margin-top: 8px;
+      font-size: 7px;
+      opacity: .8;
+    }
+
+    #fim {
+      display: none;
+      margin: 0 0 24px;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+    body[data-estado="depois"] #fim { display: block; }
+
+    .barra {
+      margin: 0 0 26px;
+      text-align: left;
+    }
+    .trilho {
+      height: 28px;
+      border: var(--px) solid var(--tinta);
+      background: var(--roxo);
+      box-shadow: var(--px) var(--px) 0 #000;
+      padding: var(--px);
+    }
+    #barra-preenchida {
+      height: 100%;
+      width: 0;
+      background: repeating-linear-gradient(90deg,
+        var(--sol) 0 12px, var(--laranja) 12px 16px);
+      background-size: 16px 100%;
+      animation: andar 1s steps(4) infinite;
+      transition: width 1s steps(4);
+    }
+    @keyframes andar { to { background-position: 16px 0; } }
+    .barra-legenda {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 8px;
+      line-height: 1.6;
+    }
+    #barra-pct { color: var(--sol); }
+
+    #botao-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      font-size: clamp(10px, 3vw, 13px);
+      color: #0b2e18;
+      text-decoration: none;
+      background: var(--verde);
+      border: var(--px) solid #000;
+      box-shadow: inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--verde-escuro),
+                  0 6px 0 #000;
+      transform: translateY(0);
+    }
+    #botao-whatsapp:hover { filter: brightness(1.08); }
+    #botao-whatsapp:active {
+      transform: translateY(6px);
+      box-shadow: inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--verde-escuro);
+    }
+    #botao-whatsapp:focus-visible { outline: var(--px) dashed var(--sol); outline-offset: 4px; }
+    #botao-whatsapp svg { width: 20px; height: 20px; flex: none; }
+    .dica {
+      margin: 16px 0 0;
+      font-size: 7px;
+      line-height: 1.8;
+      opacity: .6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body data-estado="antes">
+  <svg class="cena" viewBox="0 0 96 54" preserveAspectRatio="xMidYMax slice"
+       shape-rendering="crispEdges" aria-hidden="true">
+    <!-- céu em faixas -->
+    <rect y="0" width="96" height="9" fill="#2b1b4d"/>
+    <rect y="9" width="96" height="7" fill="#4a2463"/>
+    <rect y="16" width="96" height="6" fill="#7a2f6e"/>
+    <rect y="22" width="96" height="5" fill="#b8436b"/>
+    <rect y="27" width="96" height="4" fill="#e8645a"/>
+    <rect y="31" width="96" height="3" fill="#f79b57"/>
+    <!-- estrelas -->
+    <rect class="brilho" x="8" y="3" width="1" height="1" fill="#fff5e1"/>
+    <rect class="brilho b2" x="23" y="6" width="1" height="1" fill="#fff5e1"/>
+    <rect class="brilho" x="41" y="2" width="1" height="1" fill="#fff5e1"/>
+    <rect class="brilho b2" x="57" y="5" width="1" height="1" fill="#fff5e1"/>
+    <rect class="brilho" x="88" y="4" width="1" height="1" fill="#fff5e1"/>
+    <!-- nuvens -->
+    <rect x="12" y="14" width="10" height="2" fill="#c45a87"/>
+    <rect x="15" y="13" width="5" height="1" fill="#c45a87"/>
+    <rect x="44" y="19" width="12" height="2" fill="#d9707f"/>
+    <rect x="47" y="18" width="5" height="1" fill="#d9707f"/>
+    <!-- sol -->
+    <g fill="#ffd36b">
+      <rect x="67" y="22" width="6" height="1"/>
+      <rect x="65" y="23" width="10" height="1"/>
+      <rect x="64" y="24" width="12" height="1"/>
+      <rect x="63" y="25" width="14" height="9"/>
+    </g>
+    <rect x="63" y="29" width="14" height="1" fill="#f79b57"/>
+    <rect x="63" y="31" width="14" height="1" fill="#e8645a"/>
+    <rect x="63" y="33" width="14" height="1" fill="#e8645a"/>
+    <!-- mar -->
+    <rect y="34" width="96" height="20" fill="#1d3b6e"/>
+    <rect y="34" width="96" height="3" fill="#2a5291"/>
+    <rect y="40" width="96" height="1" fill="#23467f"/>
+    <!-- reflexo do sol -->
+    <rect class="brilho" x="62" y="35" width="16" height="1" fill="#ffd36b"/>
+    <rect class="brilho b2" x="64" y="37" width="12" height="1" fill="#ffb35c"/>
+    <rect class="brilho" x="66" y="39" width="8" height="1" fill="#f79b57"/>
+    <rect class="brilho b2" x="68" y="42" width="4" height="1" fill="#e8645a"/>
+    <!-- areia -->
+    <rect x="0" y="48" width="96" height="6" fill="#e9b872"/>
+    <rect x="0" y="45" width="44" height="3" fill="#e9b872"/>
+    <rect x="0" y="43" width="26" height="2" fill="#e9b872"/>
+    <rect x="0" y="47" width="96" height="1" fill="#fff5e1"/>
+    <rect x="44" y="46" width="52" height="1" fill="#fff5e1"/>
+    <rect x="6" y="50" width="1" height="1" fill="#c9974f"/>
+    <rect x="30" y="51" width="1" height="1" fill="#c9974f"/>
+    <rect x="55" y="50" width="1" height="1" fill="#c9974f"/>
+    <rect x="80" y="52" width="1" height="1" fill="#c9974f"/>
+    <!-- coqueiro -->
+    <g fill="#6b3e26">
+      <rect x="12" y="40" width="2" height="5"/>
+      <rect x="11" y="35" width="2" height="5"/>
+      <rect x="10" y="30" width="2" height="5"/>
+      <rect x="10" y="26" width="2" height="4"/>
+    </g>
+    <g fill="#2f7a4a">
+      <rect x="4" y="25" width="6" height="1"/>
+      <rect x="2" y="26" width="4" height="1"/>
+      <rect x="1" y="27" width="2" height="2"/>
+      <rect x="12" y="25" width="7" height="1"/>
+      <rect x="17" y="26" width="3" height="1"/>
+      <rect x="19" y="27" width="2" height="2"/>
+      <rect x="8" y="23" width="6" height="2"/>
+      <rect x="6" y="22" width="3" height="1"/>
+      <rect x="13" y="22" width="3" height="1"/>
+      <rect x="5" y="21" width="2" height="1"/>
+      <rect x="15" y="21" width="2" height="1"/>
+    </g>
+    <rect x="10" y="25" width="1" height="1" fill="#6b3e26"/>
+    <rect x="12" y="25" width="1" height="1" fill="#6b3e26"/>
+    <!-- guarda-sol -->
+    <rect x="35" y="38" width="1" height="8" fill="#fff5e1"/>
+    <g>
+      <rect x="29" y="37" width="13" height="1" fill="#e8645a"/>
+      <rect x="31" y="36" width="9" height="1" fill="#e8645a"/>
+      <rect x="33" y="35" width="5" height="1" fill="#fff5e1"/>
+      <rect x="29" y="37" width="3" height="1" fill="#fff5e1"/>
+      <rect x="35" y="37" width="3" height="1" fill="#fff5e1"/>
+    </g>
+  </svg>
+
+  <main class="cartao">
+    <h1>Férias do Carlão</h1>
+    <p class="datas">Sai 18/12 às 17h · Volta 05/01 às 8h</p>
+
+    <p id="estado-titulo">Faltam pra sair de férias</p>
+
+    <div id="contador" aria-live="off">
+      <div class="bloco"><b id="dias">00</b><span>DIAS</span></div>
+      <div class="bloco"><b id="horas">00</b><span>HORAS</span></div>
+      <div class="bloco"><b id="minutos">00</b><span>MIN</span></div>
+      <div class="bloco"><b id="segundos">00</b><span>SEG</span></div>
+    </div>
+
+    <p id="fim">Game over para as férias.<br>Pressione START para trabalhar.</p>
+
+    <div class="barra">
+      <div class="trilho" role="progressbar" aria-label="Progresso">
+        <div id="barra-preenchida"></div>
+      </div>
+      <div class="barra-legenda">
+        <span id="barra-rotulo">Rumo às férias</span>
+        <span id="barra-pct">0,00%</span>
+      </div>
+    </div>
+
+    <a id="botao-whatsapp" href="https://wa.me/5512988342560" target="_blank" rel="noopener">
+      <svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="#0b2e18" d="M2 1h6v1h1v5h-1v1h-4v1h-1v1h-1v-2h-1v-1h-1v-5h1v-1h1z"/>
+        <path fill="#25d366" d="M3 3h4v1h-4zM3 5h3v1h-3z"/>
+      </svg>
+      Falar com o Carlão
+    </a>
+    <p class="dica">A mensagem já vai pronta. Só apertar enviar.</p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
