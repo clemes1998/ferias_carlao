@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DATAS, estadoEm, restanteMs, partes, progresso,
-  porExtenso, mensagem, linkWhatsApp, lerAgora,
+  porExtenso, mensagem, linkWhatsApp, lerAgora, personagemEm,
 } from '../logic.js';
 
 const d = (iso) => new Date(iso);
@@ -70,4 +70,13 @@ test('lerAgora aceita ISO com e sem fuso, ignora inválido', () => {
     d('2026-12-25T10:00:00Z').getTime());
   assert.equal(lerAgora('?agora=banana'), null);
   assert.equal(lerAgora(''), null);
+});
+
+test('personagemEm troca para a mala nas 2 horas antes da saída', () => {
+  assert.equal(personagemEm(d('2026-12-18T14:59:59-03:00')), 'trabalhando');
+  assert.equal(personagemEm(d('2026-12-18T15:00:00-03:00')), 'mala');
+  assert.equal(personagemEm(d('2026-12-18T16:59:59-03:00')), 'mala');
+  assert.equal(personagemEm(DATAS.saida), 'ferias');
+  assert.equal(personagemEm(d('2027-01-05T07:59:59-03:00')), 'ferias');
+  assert.equal(personagemEm(DATAS.volta), 'trabalhando');
 });

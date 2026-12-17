@@ -255,6 +255,6 @@ for dx, dy in [(-3, 3), (2, 4), (-1, 5)]:  # cocos
     ellipse(tx + dx, ty + dy, 2, 2, '#4a2a16')
     put(tx + dx - 1, ty + dy - 1, '#7a4a2a')
 
-out = Path(__file__).resolve().parent.parent / 'cena.png'
+out = Path(__file__).resolve().parent.parent / 'assets' / 'img' / 'cena.png'
 img.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
 print(out, out.stat().st_size, 'bytes')

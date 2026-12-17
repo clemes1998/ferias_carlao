@@ -74,3 +74,12 @@ export function lerAgora(search) {
   const data = new Date(temFuso ? valor : `${valor}${valor.length === 16 ? ':00' : ''}-03:00`);
   return Number.isNaN(data.getTime()) ? null : data;
 }
+
+export const TRANSICAO_MS = 2 * HORA;
+
+export function personagemEm(agora) {
+  const estado = estadoEm(agora);
+  if (estado === 'durante') return 'ferias';
+  if (estado === 'antes' && restanteMs(agora) <= TRANSICAO_MS) return 'mala';
+  return 'trabalhando';
+}

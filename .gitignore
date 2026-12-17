@@ -40,3 +40,6 @@ build/
 *.log
 *.tmp
 tmp/
+
+# Cache de ferramentas locais
+.impeccable/
