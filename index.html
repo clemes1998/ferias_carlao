@@ -122,12 +122,12 @@
     }
     #barra-preenchida {
       height: 100%;
-      width: 0;
+      clip-path: inset(0 calc(100% - var(--pct, 0%)) 0 0);
       background: repeating-linear-gradient(90deg,
         var(--sol) 0 12px, var(--laranja) 12px 16px);
       background-size: 16px 100%;
       animation: andar 1s steps(4) infinite;
-      transition: width 1s steps(4);
+      transition: clip-path 1s steps(4);
     }
     @keyframes andar { to { background-position: 16px 0; } }
     .barra-legenda {

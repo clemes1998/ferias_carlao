@@ -34,7 +34,7 @@ function tick() {
   $('contador').hidden = estado === 'depois';
 
   const pct = progresso(t) * 100;
-  $('barra-preenchida').style.width = `${pct}%`;
+  $('barra-preenchida').style.setProperty('--pct', `${pct}%`);
   $('barra-pct').textContent = `${pct.toFixed(2).replace('.', ',')}%`;
   $('barra-rotulo').textContent = ROTULOS[estado];
   document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', pct.toFixed(0));
